@@ -1,16 +1,34 @@
-## Hi there 👋
+# Arthur Nexus — الواجهة المحسّنة
 
-<!--
-**arthur-nexus/Arthur-Nexus** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+## تشغيل الموقع
+1. فك ضغط الملف.
+2. افتح مجلد `Arthur-Nexus-Redesign`.
+3. افتح `index.html` باستخدام Chrome أو Edge.
 
-Here are some ideas to get you started:
+## الملفات
+- `index.html`: الصفحة الرئيسية.
+- `install.html`: صفحة ربط واتساب وفحص حالة البوت.
+- `projects.html`: صفحة المشاريع.
+- `developer.html`: صفحة المطور.
+- `style.css`: التصميم المشترك لكل الصفحات.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## إعدادات مهمة قبل استخدام الربط
+صفحة التنصيب تتوقع وجود ملف `server.json` بجانب ملفات HTML، ومحتواه مثل:
+```json
+{
+  "url": "https://YOUR-SERVER-DOMAIN"
+}
+```
+استبدل القيمة بعنوان API الخاص بسيرفرك. كما يجب أن يوفر السيرفر المسارين:
+- `POST /api/pair` ويستقبل `{ "number": "..." }`
+- `GET /api/status/:number`
+
+**تنبيه:** لا يمكن اختبار اتصال البوت من ملفات الواجهة وحدها. يجب أن يكون السيرفر الخلفي موجوداً ويعمل، وأن يسمح بطلبات CORS من نطاق موقعك.
+
+## صورة المطور
+ضع صورتك باسم `me.jpg` في نفس المجلد. إذا لم تضعها، ستظهر علامة بديلة تلقائياً.
+
+## ملاحظات
+- التصميم متجاوب مع الهاتف والكمبيوتر.
+- جميع الصفحات تستخدم ملف `style.css` واحداً.
+- افتح الموقع عبر استضافة HTTPS عند اختبار واجهة الربط؛ بعض خصائص المتصفح مثل Clipboard تحتاج سياقاً آمناً.

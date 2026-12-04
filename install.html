@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#08090d"><title>تنصيب البوت | Arthur Nexus</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<main class="container inner-page">
+  <nav class="top-nav"><a class="logo" href="index.html">ARTHUR<span>.</span></a><a class="back-link" href="index.html?view=menu">← القائمة الرئيسية</a></nav>
+  <header class="page-heading"><div class="brand-icon">⚡</div><p class="eyebrow">SECURE PAIRING SYSTEM</p><h1>تنصيب بوت <span class="accent-text">آرثر</span></h1><p>اربط حساب واتساب الخاص بك بخطوات بسيطة.</p></header>
+  <section class="content-card">
+    <div class="status-badge"><span class="live-dot"></span> نظام الربط</div>
+    <h2>ابدأ عملية الربط</h2><p class="body-copy">أدخل رقم واتساب مع رمز الدولة، بدون علامة + أو مسافات.</p>
+    <div class="input-group"><label class="input-label" for="wa-number">رقم الهاتف</label><input type="tel" id="wa-number" class="phone-input" placeholder="مثال: 212701912102" inputmode="numeric" maxlength="15" autocomplete="tel"></div>
+    <div class="btn-row"><button id="pair-btn" class="btn-primary" onclick="requestPairingCode()">🔑 استخراج كود الربط</button><button id="status-btn" class="btn-outline" onclick="checkBotStatus()">📡 فحص الحالة</button></div>
+    <div id="status-result" class="status-pill hidden" role="status"></div>
+    <div id="code-box" class="code-result hidden"><div class="muted">كود الربط الخاص بك</div><div id="pair-code-display" class="pair-code-text">---- ----</div><button class="btn-ghost copy-btn" onclick="copyPairCode()">📋 نسخ الكود</button><p class="hint">افتح واتساب ← الأجهزة المرتبطة ← الربط برقم الهاتف، ثم أدخل الكود.</p></div>
+    <div id="error-box" class="error-box hidden" role="alert"></div>
+    <div class="security-card"><div class="security-title">🛡️ الأمان والخصوصية أولاً</div><p class="security-desc">تأكد من أنك تستخدم موقعك وسيرفرك الرسميين فقط. لا تشارك كود الربط مع أي شخص؛ فهو يمنح إمكانية ربط جهاز بحساب واتساب الخاص بك.</p></div>
+    <div class="divider"></div><a href="index.html?view=menu" class="btn-ghost full-btn">→ العودة للقائمة</a>
+  </section>
+  <footer class="site-footer"><span>© ARTHUR NEXUS</span><span>PAIRING PORTAL</span></footer>
+</main>
+<script>
+async function getActiveServerUrl(){const res=await fetch("server.json?t="+Date.now());if(!res.ok)throw new Error("تعذر قراءة إعدادات السيرفر");const data=await res.json();if(!data.url)throw new Error("رابط السيرفر غير مضبوط");return data.url.replace(/\/+$/,"")}
+async function requestPairingCode(){
+ const num=document.getElementById('wa-number').value.replace(/[^0-9]/g,'');const btn=document.getElementById('pair-btn');const codeBox=document.getElementById('code-box');const error=document.getElementById('error-box');const status=document.getElementById('status-result');
+ error.classList.add('hidden');codeBox.classList.add('hidden');status.classList.add('hidden');
+ if(num.length<8||num.length>15){error.textContent='⚠️ يرجى إدخال رقم صحيح مع رمز الدولة (من 8 إلى 15 رقماً).';error.classList.remove('hidden');return}
+ btn.disabled=true;btn.textContent='⏳ جاري التوليد...';
+ try{const base=await getActiveServerUrl();const res=await fetch(base+'/api/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({number:num})});const data=await res.json();if(!res.ok)throw new Error(data.error||'فشل طلب كود الربط');if(data.success&&data.code){document.getElementById('pair-code-display').textContent=data.code;codeBox.classList.remove('hidden')}else throw new Error(data.error||'فشل استخراج الكود، حاول مرة أخرى.')}
+ catch(err){error.textContent='❌ '+(err.message||'تعذر الاتصال بسيرفر البوت حالياً.');error.classList.remove('hidden')}
+ finally{btn.disabled=false;btn.textContent='🔑 استخراج كود الربط'}
+}
+async function checkBotStatus(){
+ const num=document.getElementById('wa-number').value.replace(/[^0-9]/g,'');const btn=document.getElementById('status-btn');const status=document.getElementById('status-result');const error=document.getElementById('error-box');
+ error.classList.add('hidden');status.classList.add('hidden');if(num.length<8||num.length>15){error.textContent='⚠️ أدخل رقم الهاتف بشكل صحيح أولاً.';error.classList.remove('hidden');return}
+ btn.disabled=true;btn.textContent='⏳ جاري الفحص...';
+ try{const base=await getActiveServerUrl();const res=await fetch(base+'/api/status/'+encodeURIComponent(num));const data=await res.json();status.classList.remove('hidden','status-online','status-offline');if(data.connected){status.classList.add('status-online');status.textContent='🟢 البوت متصل ويعمل الآن على الرقم +'+num}else{status.classList.add('status-offline');status.textContent='🔴 البوت غير متصل حالياً على هذا الرقم.'}}
+ catch(err){error.textContent='❌ تعذر فحص الحالة حالياً. تحقق من إعدادات السيرفر.';error.classList.remove('hidden')}
+ finally{btn.disabled=false;btn.textContent='📡 فحص الحالة'}
+}
+async function copyPairCode(){const code=document.getElementById('pair-code-display').textContent.trim();try{await navigator.clipboard.writeText(code.replace(/[\s-]/g,''));alert('تم نسخ كود الربط')}catch(e){alert('تعذر النسخ تلقائياً؛ انسخ الكود يدوياً: '+code)}}
+</script></body></html>

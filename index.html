@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090d">
+  <title>آرثر | Arthur Nexus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <aside class="side-menu" id="sideMenu" aria-label="القائمة الجانبية">
+    <div class="side-menu-header"><div class="logo">ARTHUR<span>.</span></div><button class="close-btn" onclick="closeMenu()" aria-label="إغلاق القائمة">✕</button></div>
+    <a href="index.html">🏠 الرئيسية</a><a href="install.html">🤖 تنصيب البوت</a><a href="projects.html">🚀 المشاريع</a><a href="developer.html">💻 المطور</a>
+    <div class="menu-foot">ARTHUR NEXUS <span>•</span> DIGITAL LAB</div>
+  </aside>
+  <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+  <main class="container">
+    <nav class="top-nav">
+      <a class="logo" href="index.html">ARTHUR<span>.</span></a>
+      <div class="nav-links"><a href="install.html">تنصيب البوت</a><a href="projects.html">المشاريع</a><a href="developer.html">المطور</a></div>
+      <button class="menu-btn" onclick="openMenu()" aria-label="فتح القائمة">☰</button>
+    </nav>
+    <section id="home-card" class="hero-card">
+      <div class="hero-content">
+        <div class="status-badge"><span class="live-dot"></span> منصة آرثر الرقمية</div>
+        <p class="eyebrow">WELCOME TO ARTHUR NEXUS</p>
+        <h1>نحوّل أفكارك إلى<br><span class="accent-text">تجارب رقمية</span></h1>
+        <p class="hero-copy">وجهتك لصناعة البوتات الذكية والأدوات التقنية، بتجربة عصرية تجمع بين القوة والبساطة.</p>
+        <div class="hero-actions"><button class="btn-primary" onclick="showMenu()">استكشف المنصة <span>←</span></button><a class="btn-ghost" href="developer.html">تعرّف على المطور</a></div>
+        <div class="hero-stats"><div><strong>01</strong><span>حلول ذكية</span></div><div><strong>24/7</strong><span>عالم رقمي</span></div><div><strong>∞</strong><span>أفكار بلا حدود</span></div></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="core-mark">A<span>.</span></div><div class="floating-chip chip-top">NEXUS / 01</div><div class="floating-chip chip-bottom">DIGITAL SYSTEM</div></div>
+    </section>
+    <section id="menu-card" class="section-card hidden">
+      <div class="section-heading"><div><p class="eyebrow">EXPLORE THE PLATFORM</p><h2>ماذا تريد أن تفعل؟</h2><p>اختر القسم الذي تريد الانتقال إليه.</p></div><span class="section-index">01 / 03</span></div>
+      <div class="options-grid">
+        <a href="install.html" class="option-box"><span class="option-icon">⌘</span><span class="option-content"><b>تنصيب البوت</b><small>ربط واتساب واستخراج كود الاقتران</small></span><span class="option-arrow">←</span></a>
+        <a href="projects.html" class="option-box"><span class="option-icon">◇</span><span class="option-content"><b>المشاريع</b><small>اكتشف أدوات آرثر البرمجية</small></span><span class="option-arrow">←</span></a>
+        <a href="developer.html" class="option-box"><span class="option-icon">♛</span><span class="option-content"><b>المطور</b><small>معلومات المطور وطرق التواصل</small></span><span class="option-arrow">←</span></a>
+      </div>
+      <button class="btn-ghost back-btn" onclick="goHome()">→ العودة للرئيسية</button>
+    </section>
+    <footer class="site-footer"><span>© ARTHUR NEXUS</span><span>صُنع بشغف للتقنية <i>♥</i></span></footer>
+  </main>
+<script>
+function openMenu(){document.getElementById('sideMenu').classList.add('active');document.getElementById('menuOverlay').classList.add('active')}
+function closeMenu(){document.getElementById('sideMenu').classList.remove('active');document.getElementById('menuOverlay').classList.remove('active')}
+function showMenu(){document.getElementById('home-card').classList.add('hidden');document.getElementById('menu-card').classList.remove('hidden')}
+function goHome(){document.getElementById('menu-card').classList.add('hidden');document.getElementById('home-card').classList.remove('hidden')}
+window.addEventListener('DOMContentLoaded',()=>{if(new URLSearchParams(location.search).get('view')==='menu')showMenu()});
+</script>
+</body></html>
